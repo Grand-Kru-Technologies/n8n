@@ -157,6 +157,80 @@ page.publicMethod();
 		expect(violations).toHaveLength(0);
 	});
 
+	test('allows method used via indirect property chain (text fallback)', ({
+		project,
+		createFile,
+	}) => {
+		const file = createFile(
+			'/services/MyHelper.ts',
+			`
+export class MyHelper {
+	async archive() {}
+	async reallyUnused() {}
+}
+`,
+		);
+
+		// No direct import of MyHelper — usage is through a property chain
+		// that ts-morph cannot trace (e.g. Playwright fixtures)
+		createFile(
+			'/tests/fixtures.ts',
+			`
+const thing = getFixture();
+await thing.api.helpers.archive();
+`,
+		);
+
+		createFile(
+			'/tests/test.spec.ts',
+			`
+import { MyHelper } from '../services/MyHelper';
+const h = new MyHelper();
+`,
+		);
+
+		const violations = rule.analyze(project, [file]);
+
+		// archive() should NOT be flagged — text fallback finds '.archive('
+		// reallyUnused() SHOULD be flagged — no text match anywhere
+		expect(violations).toHaveLength(1);
+		expect(violations[0].message).toContain('reallyUnused');
+	});
+
+	test('allows property used via indirect access (text fallback)', ({ project, createFile }) => {
+		const file = createFile(
+			'/pages/TestPage.ts',
+			`
+export class TestPage {
+	container = 'div';
+	deadProp = 'unused';
+}
+`,
+		);
+
+		// Property accessed via chain, no direct import
+		createFile(
+			'/tests/test.spec.ts',
+			`
+const n8n = getFixture();
+n8n.page.container.click();
+`,
+		);
+
+		createFile(
+			'/other/consumer.ts',
+			`
+import { TestPage } from '../pages/TestPage';
+const p = new TestPage();
+`,
+		);
+
+		const violations = rule.analyze(project, [file]);
+
+		expect(violations).toHaveLength(1);
+		expect(violations[0].message).toContain('deadProp');
+	});
+
 	test('provides correct fix data', ({ project, createFile }) => {
 		const file = createFile(
 			'/pages/TestPage.ts',
