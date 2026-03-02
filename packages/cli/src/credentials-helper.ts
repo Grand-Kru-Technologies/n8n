@@ -362,11 +362,13 @@ export class CredentialsHelper extends ICredentialsHelper {
 		const canUseExternalSecrets = await this.credentialCanUseExternalSecrets(nodeCredentials);
 
 		/**
-		 * We skip dynamic credentials resolution when no credentials context is present,
-		 * or when the execution mode is manual — workflow developers should be able to
-		 * test with static credentials without needing a resolver configured.
+		 * In manual mode, workflow developers can test with static credentials without
+		 * needing a resolver configured.
+		 * In all other execution modes, if the credential is configured as dynamic it must
+		 * resolve successfully — a missing or unavailable dynamic credential is a hard
+		 * failure and static credentials must not be used as a fallback.
 		 */
-		if (additionalData.executionContext?.credentials !== undefined && mode !== 'manual') {
+		if (mode !== 'manual') {
 			// Resolve dynamic credentials if configured (EE feature)
 			const resolveResult = await this.dynamicCredentialsProxy.resolveIfNeeded(
 				{
