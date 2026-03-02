@@ -72,7 +72,6 @@ describe('DynamicCredentialResolverRepository', () => {
 					type: 'oauth2',
 					data: '',
 					isResolvable: true,
-					resolvableAllowFallback: true,
 					resolverId: resolver.id,
 				}),
 			]);
@@ -81,7 +80,7 @@ describe('DynamicCredentialResolverRepository', () => {
 
 			expect(linked).toHaveLength(2);
 			expect(linked[0].resolverId).toBe(resolver.id);
-			expect(linked[1].resolvableAllowFallback).toBe(true);
+			expect(linked[1].resolverId).toBe(resolver.id);
 		});
 
 		it('should handle nullable resolverId', async () => {

@@ -47,7 +47,6 @@ export const createdCredentialsWithScopes = (
 		isManaged: payload?.isManaged ?? false,
 		isGlobal: payload?.isGlobal ?? false,
 		isResolvable: payload?.isResolvable ?? false,
-		resolvableAllowFallback: payload?.resolvableAllowFallback ?? false,
 		resolverId: payload?.resolverId ?? null,
 		scopes: payload?.scopes ?? credentialScopes,
 	} as NewCredentialWithScopes;
@@ -73,7 +72,6 @@ export const mockExistingCredential = (overrides?: {
 		isManaged: false,
 		isGlobal: false,
 		isResolvable: false,
-		resolvableAllowFallback: false,
 		resolverId: null,
 
 		shared: [

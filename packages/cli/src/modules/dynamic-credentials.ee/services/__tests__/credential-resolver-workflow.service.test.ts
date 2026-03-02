@@ -35,7 +35,6 @@ const createMockCredential = (overrides: Partial<CredentialsEntity> = {}): Crede
 	credential.isManaged = false;
 	credential.isGlobal = false;
 	credential.isResolvable = true;
-	credential.resolvableAllowFallback = false;
 	credential.resolverId = null;
 	credential.createdAt = new Date('2024-01-01');
 	credential.updatedAt = new Date('2024-01-01');
