@@ -49,13 +49,6 @@ export class CredentialsEntity extends WithTimestampsAndStringId implements ICre
 	isResolvable: boolean;
 
 	/**
-	 * Whether the credential resolver should allow falling back to static credentials
-	 * if dynamic resolution fails.
-	 */
-	@Column({ default: false })
-	resolvableAllowFallback: boolean;
-
-	/**
 	 * ID of the dynamic credential resolver associated with this credential.
 	 */
 	@Column({ type: 'varchar', nullable: true })
