@@ -2,7 +2,6 @@ import vue from '@vitejs/plugin-vue';
 import { posix as pathPosix, resolve, sep as pathSep } from 'path';
 import { defineConfig, mergeConfig, type UserConfig } from 'vite';
 import { viteStaticCopy } from 'vite-plugin-static-copy';
-import { nodePolyfills } from 'vite-plugin-node-polyfills';
 import svgLoader from 'vite-svg-loader';
 import istanbul from 'vite-plugin-istanbul';
 import { sentryVitePlugin } from '@sentry/vite-plugin';
@@ -160,10 +159,6 @@ const plugins: UserConfig['plugins'] = [
 				: html;
 		},
 	},
-	// For sanitize-html
-	nodePolyfills({
-		include: ['fs', 'path', 'url', 'util', 'timers'],
-	}),
 	{
 		name: 'i18n-locales-hmr',
 		configureServer(server) {
